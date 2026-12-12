@@ -1,0 +1,59 @@
+
+# Collaborative To-Do List API
+# Start the server using npm run dev
+
+@host = http://localhost:3000
+
+# Get the task ID from the CREATE TASK response
+@taskId = {{createTask.response.body.$._id}}
+
+### 1. CREATE TASK
+# @name createTask
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete Week 7 Assignment",
+  "description": "Develop the To-Do List REST API",
+  "isCompleted": false,
+  "dueDate": "2026-12-20"
+}
+
+### 2. READ ALL TASKS
+GET {{host}}/api/tasks
+
+### 3. FILTER COMPLETED TASKS
+GET {{host}}/api/tasks?completed=true
+
+### 4. FILTER INCOMPLETE TASKS
+GET {{host}}/api/tasks?completed=false
+
+### 5. READ INDIVIDUAL TASK
+GET {{host}}/api/tasks/{{taskId}}
+
+### 6. UPDATE TASK
+PATCH {{host}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true,
+  "description": "Assignment completed successfully"
+}
+
+### 7. CREATE TASK WITHOUT TITLE
+POST {{host}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "This task has no title"
+}
+
+### 8. READ NON-EXISTING TASK
+GET {{host}}/api/tasks/000000000000000000000000
+
+### 9. DELETE TASK
+DELETE {{host}}/api/tasks/{{taskId}}
+
+### 10. TEST INVALID FILTER
+GET {{host}}/api/tasks?completed=yes
+
